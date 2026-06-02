@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영독작 Lesson 3-2 분석 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744; --gold:#c8a84b;
+  --navy-soft:#22335a; --line:#e4e7ee;
+  --bg:#f5f6f9; --ink:#222a3b; --muted:#6b7488;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+a{color:inherit;text-decoration:none;}
+
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--navy);
+  color:#fff;padding:34px 22px;overflow-y:auto;z-index:50;}
+.sb-brand{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.sb-acad{font-size:20px;font-weight:900;margin-top:6px;}
+.sb-lesson{font-size:13px;color:#c3ccdd;margin-top:4px;}
+.sb-rule{height:1px;background:rgba(255,255,255,.15);margin:24px 0;}
+.sb-nav button{display:block;width:100%;text-align:left;background:transparent;border:none;color:#cdd5e4;
+  font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:500;padding:13px 16px;border-radius:10px;
+  cursor:pointer;margin-bottom:6px;transition:.18s;}
+.sb-nav button:hover{background:var(--navy-soft);color:#fff;}
+.sb-nav button.active{background:var(--gold);color:var(--navy);font-weight:700;}
+.sb-num{display:inline-block;width:24px;font-weight:700;color:var(--gold);}
+.sb-nav button.active .sb-num{color:var(--navy);}
+.sb-foot{margin-top:30px;font-size:12px;color:#9aa6bd;line-height:1.6;}
+
+.main{margin-left:280px;padding:46px 56px 90px;max-width:1000px;}
+.tab{display:none;}
+.tab.show{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+.cover{background:linear-gradient(135deg,var(--navy) 0%,#26365f 100%);color:#fff;border-radius:18px;
+  padding:54px 48px;margin-bottom:36px;position:relative;overflow:hidden;}
+.cover::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;
+  border:2px solid rgba(200,168,75,.35);border-radius:50%;}
+.cover .eyebrow{font-family:'Playfair Display',serif;letter-spacing:3px;color:var(--gold);font-size:14px;text-transform:uppercase;}
+.cover h1{font-size:34px;font-weight:900;margin:14px 0 6px;line-height:1.25;}
+.cover .sub{font-family:'EB Garamond',serif;font-style:italic;font-size:19px;color:#d9e0ef;}
+.cover .acad{margin-top:26px;font-size:15px;font-weight:700;color:var(--gold);}
+.cover .acad span{display:block;font-size:12px;font-weight:400;color:#aebbd4;margin-top:3px;letter-spacing:.5px;}
+
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.sec-h .badge{background:var(--gold);color:var(--navy);font-weight:900;width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;}
+.sec-h h2{font-size:23px;font-weight:900;color:var(--navy);}
+.sec-h .en{font-family:'EB Garamond',serif;font-style:italic;color:var(--muted);font-size:15px;margin-left:auto;}
+
+.subsec{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;
+  padding:6px 16px;border-radius:30px;margin:30px 0 14px;letter-spacing:.4px;}
+
+.enbox{background:#fff;border:1px solid #cccccc;border-left:5px solid #2E75B6;border-radius:8px;
+  padding:16px 20px;font-family:'EB Garamond',serif;font-size:17px;line-height:1.6;color:#1f2a44;margin:0 0 6px;}
+.full .enbox{margin-bottom:14px;}
+.snum{display:inline-block;background:var(--navy);color:var(--gold);font-family:'Noto Sans KR';font-size:13px;
+  font-weight:700;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;margin-right:8px;
+  vertical-align:1px;}
+
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(26,39,68,.05);}
+.slit{background:#f7f8fb;border-radius:8px;padding:12px 16px;font-size:14.5px;color:#34405c;margin:10px 0 4px;}
+.slit b{color:var(--navy);}
+.strans{font-size:15px;color:#2b3349;font-weight:500;padding:4px 2px 12px;}
+.gram{margin-top:8px;}
+.gline{font-size:14px;padding:5px 0;}
+.g-item{font-weight:700;color:#7F6000;background:#FFF2CC;padding:2px 8px;border-radius:5px;}
+.g-ex{color:#1f4e79;}
+.g-ex .en{font-family:'EB Garamond',serif;font-style:italic;}
+.g-pt{color:#375623;background:#E2EFDA;padding:2px 8px;border-radius:5px;}
+.gmark{font-weight:900;margin-right:5px;}
+.gmark.d{color:var(--gold);}
+.gmark.t{color:#2E75B6;}
+.gmark.s{color:#c0392b;}
+
+.voc{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:13px 18px;margin-bottom:9px;flex-wrap:wrap;}
+.voc .w{font-family:'EB Garamond',serif;font-weight:600;font-size:18px;color:var(--navy);min-width:150px;}
+.voc .pos{font-size:12px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:20px;}
+.voc .mean{font-size:15px;color:#2b3349;flex:1;min-width:160px;}
+.voc .deriv{font-size:13px;color:#375623;background:#E2EFDA;padding:3px 10px;border-radius:6px;}
+.exp-h{font-size:16px;font-weight:800;color:var(--navy);margin:26px 0 12px;border-bottom:2px solid var(--gold);
+  display:inline-block;padding-bottom:4px;}
+.phrase{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;
+  padding:11px 16px;margin-bottom:8px;font-size:14.5px;}
+.phrase .en{font-family:'EB Garamond',serif;font-weight:600;color:var(--navy);}
+
+.trans-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px;
+  font-size:16px;line-height:2;color:#2b3349;}
+.trans-box .subsec{margin-top:22px;}
+.trans-box p{margin-bottom:14px;}
+
+.tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:18px;}
+.tcard .lab{font-family:'EB Garamond',serif;font-style:italic;color:var(--gold);font-weight:600;font-size:15px;letter-spacing:1px;}
+.tcard .big{font-size:18px;font-weight:700;color:var(--navy);margin-top:6px;}
+.tcard .body{font-size:15.5px;color:#2b3349;margin-top:6px;}
+.flow{display:flex;flex-direction:column;gap:0;margin-top:10px;}
+.fstep{background:#f7f8fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:10px;}
+.fstep .ph{font-weight:800;color:var(--gold);font-size:13px;}
+.fstep .tx{font-size:15px;color:#2b3349;margin-top:2px;}
+
+.quiz{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:26px;
+  box-shadow:0 2px 10px rgba(26,39,68,.05);}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.qno{background:var(--navy);color:var(--gold);font-weight:800;font-size:14px;padding:5px 13px;border-radius:30px;}
+.qtype{font-size:13px;font-weight:700;color:var(--muted);}
+.qstem{font-size:15.5px;font-weight:600;color:#23304d;margin-bottom:8px;}
+.qpassage{background:#f7f8fb;border-radius:8px;padding:14px 18px;font-family:'EB Garamond',serif;font-size:15.5px;
+  line-height:1.7;color:#28324c;margin-bottom:14px;}
+.qpassage u{text-decoration-color:#c0392b;text-underline-offset:3px;}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #dde1ea;border-radius:10px;
+  padding:12px 16px;font-family:'Noto Sans KR',sans-serif;font-size:14.8px;color:#2b3349;cursor:pointer;
+  margin-bottom:8px;transition:.15s;}
+.opt:hover{border-color:var(--gold);background:#fffdf5;}
+.opt .en{font-family:'EB Garamond',serif;}
+.opt.correct{background:#e8f6ec;border-color:#2e8b57;color:#1c6b3a;font-weight:700;}
+.opt.wrong{background:#fdecec;border-color:#d9534f;color:#a4332f;font-weight:700;}
+.opt.locked{cursor:default;}
+.explain{display:none;background:#fff8e6;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:12px 16px;font-size:14px;color:#5a4a17;margin-top:6px;line-height:1.6;}
+.explain.show{display:block;}
+.qbtns{margin-top:8px;}
+.reset{background:transparent;border:1px solid #cdd5e4;color:var(--muted);font-family:'Noto Sans KR';
+  font-size:13px;padding:7px 15px;border-radius:8px;cursor:pointer;}
+.reset:hover{background:#f0f2f7;}
+
+.essay{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:26px;}
+.essay .cond{font-size:13.5px;color:#7F6000;background:#FFF2CC;border-radius:8px;padding:9px 14px;margin:8px 0 12px;}
+.essay textarea{width:100%;min-height:96px;border:1.5px solid #dde1ea;border-radius:10px;padding:13px 15px;
+  font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.7;color:#23304d;resize:vertical;}
+.essay textarea:focus{outline:none;border-color:var(--gold);}
+.ansbtn{margin-top:10px;background:var(--navy);color:#fff;border:none;font-family:'Noto Sans KR';font-size:14px;
+  font-weight:600;padding:9px 18px;border-radius:9px;cursor:pointer;}
+.ansbtn:hover{background:#26365f;}
+.model{display:none;background:#eef4ec;border-left:4px solid #375623;border-radius:0 8px 8px 0;
+  padding:14px 16px;margin-top:12px;font-size:14.5px;color:#2c4020;line-height:1.7;}
+.model.show{display:block;}
+.model .lab{font-weight:800;color:#375623;display:block;margin-bottom:5px;}
+.model .en{font-family:'EB Garamond',serif;font-style:italic;color:#1f4e79;}
+
+@media(max-width:880px){
+  .sidebar{position:static;width:100%;height:auto;}
+  .main{margin-left:0;padding:24px 18px 70px;}
+  .cover h1{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-brand">Educere</div>
+  <div class="sb-acad">에듀케레 영수학원</div>
+  <div class="sb-lesson">영독작 Lesson 3-2</div>
+  <div class="sb-rule"></div>
+  <nav class="sb-nav">
+    <button class="active" onclick="showTab('t1',this)"><span class="sb-num">1</span>전문</button>
+    <button onclick="showTab('t2',this)"><span class="sb-num">2</span>문장분석</button>
+    <button onclick="showTab('t3',this)"><span class="sb-num">3</span>핵심단어 및 표현</button>
+    <button onclick="showTab('t4',this)"><span class="sb-num">4</span>전문해석</button>
+    <button onclick="showTab('t5',this)"><span class="sb-num">5</span>주제와 요지</button>
+    <button onclick="showTab('t6',this)"><span class="sb-num">6</span>변형문제</button>
+  </nav>
+  <div class="sb-foot">
+    경남 양산시 물금읍<br>바른학습관<br>Tel. 055-363-8010
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="cover">
+    <div class="eyebrow">English Reading &amp; Writing</div>
+    <h1>GPS: Born from a Change<br>in Perspective</h1>
+    <div class="sub">Lesson 3-2 &middot; The Power of Reversing Your Viewpoint</div>
+    <div class="acad">에듀케레 영수학원
+      <span>EDUCERE &middot; 영어 독해와 작문 심화 분석</span>
+    </div>
+  </div>
+
+  <section class="tab show full" id="t1">
+    <div class="sec-h"><div class="badge">1</div><h2>전문</h2><span class="en">Full Text</span></div>
+
+    <div class="subsec">Introduction &middot; 우리 손끝의 GPS</div>
+    <div class="enbox"><span class="snum">1</span>For thousands of years, humans had difficulty trying to figure out where they were. <span class="snum">2</span>So, they devoted a great deal of time and effort to resolving this problem. <span class="snum">3</span>They drew complicated maps, constructed great landmarks to keep themselves on the right path, and even learned to navigate by looking up at the stars. <span class="snum">4</span>Nowadays, it is much easier to find out where you are and which way to go because you have one of the world's greatest inventions at your fingertips. <span class="snum">5</span>As long as you have a Global Positioning System (GPS) receiver, you never have to worry about taking a wrong turn. <span class="snum">6</span>Your GPS receiver can tell you your exact location and give you directions to any place you need to go to, no matter where you are on the planet! <span class="snum">7</span>But how was this amazing technology invented?</div>
+
+    <div class="subsec">The Discovery &middot; 스푸트니크와 두 연구원</div>
+    <div class="enbox"><span class="snum">8</span>The story begins in 1957, when the Soviet Union shocked the world by announcing that it had launched Sputnik 1 &mdash; the world's first man-made satellite &mdash; into orbit. <span class="snum">9</span>In particular, two researchers at Johns Hopkins University's Applied Physics Laboratory, William Guier and George Weiffenbach, were amazed by this achievement. <span class="snum">10</span>Filled with curiosity, they built a listening station the following year, and they began to closely monitor Sputnik 1's radio signal. <span class="snum">11</span>While listening to the persistent sound from the satellite, they noticed something interesting: its radio frequency repeatedly became higher and lower. <span class="snum">12</span>This was happening because the frequency of a radio signal rises and falls depending on whether the satellite is moving toward or away from the listener. <span class="snum">13</span>By keeping track of these changes, Guier and Weiffenbach were able to determine the satellite's precise location.</div>
+
+    <div class="subsec">The Insight &middot; 발상을 뒤집은 매클루어</div>
+    <div class="enbox"><span class="snum">14</span>Although Guier and Weiffenbach found this fascinating, tracking satellites was not exactly part of their duties. <span class="snum">15</span>Their director, Frank McClure, called them into his office, suspecting that they had been wasting their time. <span class="snum">16</span>He asked them to explain the thing they had been working on. <span class="snum">17</span>As Guier and Weiffenbach explained themselves, an idea flashed through McClure's mind. <span class="snum">18</span>"If we can figure out where the satellite is," McClure said, "then can't we do the opposite and use the satellite to figure out where we are?" <span class="snum">19</span>This turned out to be a revolutionary insight. <span class="snum">20</span>Not only could radio signals be measured to track a satellite from the ground, but by measuring the distance from the satellite to the receiver, the receiver's precise location could be determined as well. <span class="snum">21</span>This is the fundamental concept behind modern GPS. <span class="snum">22</span>Satellites are utilized to transmit signals, and any device with a GPS receiver can use these signals to calculate where you are, how high you are, and even how fast you are moving.</div>
+
+    <div class="subsec">Conclusion &middot; 새로운 눈으로 보기</div>
+    <div class="enbox"><span class="snum">23</span>McClure was able to come up with this brilliant insight by taking the idea Guier and Weiffenbach had been researching &mdash; finding where a satellite was from a known location &mdash; and turning it on its head. <span class="snum">24</span>Likewise, we can produce extraordinary inventions and ideas by reversing our perspective. <span class="snum">25</span>The real act of discovery, it has been said, consists not in seeking new lands, but in seeing things with new eyes!</div>
+  </section>
+
+  <section class="tab" id="t2">
+    <div class="sec-h"><div class="badge">2</div><h2>문장분석</h2><span class="en">Sentence Analysis &middot; 25 sentences</span></div>
+
+    <div class="subsec">Introduction</div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">1</span>For thousands of years, humans had difficulty trying to figure out where they were.</div>
+      <div class="slit">For thousands of years, / humans <b>had difficulty trying to</b> figure out / <b>where they were</b>.<br>수천 년 동안, / 인간은 알아내려 애쓰는 데 어려움을 겪었다 / 자신들이 어디에 있는지를.</div>
+      <div class="strans">수천 년 동안 인간은 자신이 어디에 있는지 알아내려 애쓰며 어려움을 겪었다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">have difficulty (in) -ing</span> <span class="gmark t">&#9654;</span><span class="g-ex">had difficulty trying to figure out</span> <span class="gmark s">&#9733;</span><span class="g-pt">전치사 in이 생략된 채 동명사(trying)가 옴</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">간접의문문 (의문사+주어+동사)</span> <span class="gmark t">&#9654;</span><span class="g-ex">where they were</span> <span class="gmark s">&#9733;</span><span class="g-pt">figure out의 목적어, 평서문 어순(의문사+S+V) 주의</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">2</span>So, they devoted a great deal of time and effort to resolving this problem.</div>
+      <div class="slit">So, they <b>devoted</b> a great deal of time and effort / <b>to resolving</b> this problem.<br>그래서 그들은 많은 시간과 노력을 쏟았다 / 이 문제를 해결하는 데.</div>
+      <div class="strans">그래서 그들은 이 문제를 해결하는 데 많은 시간과 노력을 쏟았다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">devote A to -ing (A를 ~에 바치다)</span> <span class="gmark t">&#9654;</span><span class="g-ex">devoted ... time and effort to resolving</span> <span class="gmark s">&#9733;</span><span class="g-pt">여기서 to는 전치사 &rarr; 뒤에 동명사(resolving)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">a great deal of + 불가산명사</span> <span class="gmark t">&#9654;</span><span class="g-ex">a great deal of time and effort</span> <span class="gmark s">&#9733;</span><span class="g-pt">'많은', 셀 수 없는 명사를 수식</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">3</span>They drew complicated maps, constructed great landmarks to keep themselves on the right path, and even learned to navigate by looking up at the stars.</div>
+      <div class="slit">They <b>drew</b> complicated maps, / <b>constructed</b> great landmarks / <b>to keep</b> themselves on the right path, / and even <b>learned</b> to navigate / by looking up at the stars.<br>그들은 복잡한 지도를 그렸고, / 거대한 랜드마크를 세웠으며 / 자신을 올바른 길에 두기 위해, / 심지어 길 찾는 법도 배웠다 / 별을 올려다봄으로써.</div>
+      <div class="strans">그들은 복잡한 지도를 그리고, 올바른 길을 유지하려고 거대한 랜드마크를 세웠으며, 심지어 별을 보며 길을 찾는 법까지 배웠다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">동사의 병렬 (and로 연결)</span> <span class="gmark t">&#9654;</span><span class="g-ex">drew ... constructed ... and even learned</span> <span class="gmark s">&#9733;</span><span class="g-pt">과거동사 세 개가 대등하게 병렬</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">keep + 목적어 + 전치사구(보어)</span> <span class="gmark t">&#9654;</span><span class="g-ex">keep themselves on the right path</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~을 …한 상태로 유지하다', 목적어=themselves(재귀)</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">4</span>Nowadays, it is much easier to find out where you are and which way to go because you have one of the world's greatest inventions at your fingertips.</div>
+      <div class="slit">Nowadays, <b>it</b> is much easier <b>to find out</b> where you are and which way to go / because you have <b>one of the</b> world's greatest <b>inventions</b> / at your fingertips.<br>요즘에는, 알아내기가 훨씬 더 쉽다 / 당신이 어디 있고 어느 길로 가야 하는지를 / 당신이 세계 최고의 발명품 중 하나를 가지고 있기 때문에 / 손끝에.</div>
+      <div class="strans">요즘은 세계 최고의 발명품 중 하나를 손끝에 두고 있어서, 자신이 어디 있고 어디로 가야 하는지 알아내기가 훨씬 쉽다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">가주어 it + 진주어 to부정사</span> <span class="gmark t">&#9654;</span><span class="g-ex">it is much easier to find out ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">it은 가주어, to find out 이하가 진주어</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">비교급 강조 much</span> <span class="gmark t">&#9654;</span><span class="g-ex">much easier</span> <span class="gmark s">&#9733;</span><span class="g-pt">much/even/far/a lot/still이 비교급 강조(very는 불가)</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">5</span>As long as you have a Global Positioning System (GPS) receiver, you never have to worry about taking a wrong turn.</div>
+      <div class="slit"><b>As long as</b> you have a GPS receiver, / you never <b>have to worry about</b> taking a wrong turn.<br>당신이 GPS 수신기를 가지고 있는 한, / 당신은 길을 잘못 드는 것을 걱정할 필요가 전혀 없다.</div>
+      <div class="strans">GPS 수신기만 있으면 길을 잘못 들 걱정을 전혀 할 필요가 없다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">as long as (~하는 한, 조건)</span> <span class="gmark t">&#9654;</span><span class="g-ex">As long as you have ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">조건 접속사, 부사절은 현재시제로 미래를 대신</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">worry about + 동명사</span> <span class="gmark t">&#9654;</span><span class="g-ex">worry about taking a wrong turn</span> <span class="gmark s">&#9733;</span><span class="g-pt">전치사 about 뒤 동명사(taking)</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">6</span>Your GPS receiver can tell you your exact location and give you directions to any place you need to go to, no matter where you are on the planet!</div>
+      <div class="slit">Your GPS receiver can <b>tell you your exact location</b> / and <b>give you directions</b> to any place / (that) you need to go to, / <b>no matter where</b> you are on the planet!<br>당신의 GPS 수신기는 당신에게 정확한 위치를 알려 줄 수 있다 / 그리고 어떤 장소로 가는 길도 안내해 줄 수 있다 / 당신이 가야 할, / 당신이 지구상 어디에 있든.</div>
+      <div class="strans">GPS 수신기는 당신이 지구상 어디에 있든 정확한 위치를 알려 주고, 가야 할 어떤 곳으로든 길을 안내해 줄 수 있다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">4형식 수여동사 (tell/give + IO + DO)</span> <span class="gmark t">&#9654;</span><span class="g-ex">tell you your location ... give you directions</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~에게 …를', 간접목적어+직접목적어</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">no matter where (= wherever, 양보)</span> <span class="gmark t">&#9654;</span><span class="g-ex">no matter where you are</span> <span class="gmark s">&#9733;</span><span class="g-pt">'어디에 있든 상관없이', 복합관계부사</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">7</span>But how was this amazing technology invented?</div>
+      <div class="slit">But <b>how was</b> this amazing technology <b>invented</b>?<br>그러나 이 놀라운 기술은 어떻게 발명되었을까?</div>
+      <div class="strans">그런데 이 놀라운 기술은 어떻게 발명되었을까?</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">의문문 수동태 (be + p.p.)</span> <span class="gmark t">&#9654;</span><span class="g-ex">how was this technology invented</span> <span class="gmark s">&#9733;</span><span class="g-pt">의문사 how + be동사 + 주어 + 과거분사</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">방법을 묻는 의문사 how</span> <span class="gmark t">&#9654;</span><span class="g-ex">how ... invented</span> <span class="gmark s">&#9733;</span><span class="g-pt">'어떻게', 수단·방법을 물음</span></div>
+      </div>
+    </div>
+
+    <div class="subsec">The Discovery</div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">8</span>The story begins in 1957, when the Soviet Union shocked the world by announcing that it had launched Sputnik 1 &mdash; the world's first man-made satellite &mdash; into orbit.</div>
+      <div class="slit">The story begins in 1957, / <b>when</b> the Soviet Union shocked the world / <b>by announcing that</b> it <b>had launched</b> Sputnik 1 / &mdash; the world's first man-made satellite &mdash; / into orbit.<br>그 이야기는 1957년에 시작된다, / 그때 소련은 세계를 놀라게 했다 / 발표함으로써 / 자신이 스푸트니크 1호를 발사했다고 / &mdash; 세계 최초의 인공위성 &mdash; / 궤도로.</div>
+      <div class="strans">그 이야기는 1957년, 소련이 세계 최초의 인공위성인 스푸트니크 1호를 궤도에 쏘아 올렸다고 발표해 세계를 놀라게 했을 때 시작된다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">계속적 용법 관계부사 when</span> <span class="gmark t">&#9654;</span><span class="g-ex">in 1957, when the Soviet Union ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">콤마+when, 앞의 시간(1957)을 부연 설명</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">대과거 (had p.p.) + by -ing</span> <span class="gmark t">&#9654;</span><span class="g-ex">by announcing that it had launched</span> <span class="gmark s">&#9733;</span><span class="g-pt">발표(과거)보다 발사가 더 이전 &rarr; had launched, by -ing(수단)</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">9</span>In particular, two researchers at Johns Hopkins University's Applied Physics Laboratory, William Guier and George Weiffenbach, were amazed by this achievement.</div>
+      <div class="slit">In particular, two researchers at ... Applied Physics Laboratory, / <b>William Guier and George Weiffenbach</b>, / <b>were amazed by</b> this achievement.<br>특히, 응용물리학 연구소의 두 연구원, / 윌리엄 가이어와 조지 바이펜바흐는, / 이 성취에 놀랐다.</div>
+      <div class="strans">특히 존스 홉킨스 대학교 응용물리학 연구소의 두 연구원, 윌리엄 가이어와 조지 바이펜바흐는 이 성취에 놀랐다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">동격 콤마 (명사, 명사)</span> <span class="gmark t">&#9654;</span><span class="g-ex">two researchers ..., William Guier and George Weiffenbach,</span> <span class="gmark s">&#9733;</span><span class="g-pt">콤마로 묶인 두 명칭은 같은 대상(동격)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">감정 수동태 (be amazed by)</span> <span class="gmark t">&#9654;</span><span class="g-ex">were amazed by this achievement</span> <span class="gmark s">&#9733;</span><span class="g-pt">사람이 주어인 감정 표현은 과거분사(수동)</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">10</span>Filled with curiosity, they built a listening station the following year, and they began to closely monitor Sputnik 1's radio signal.</div>
+      <div class="slit"><b>Filled with curiosity</b>, / they built a listening station the following year, / and they <b>began to closely monitor</b> / Sputnik 1's radio signal.<br>호기심으로 가득 차서, / 그들은 이듬해에 청취소를 세웠다, / 그리고 면밀히 관찰하기 시작했다 / 스푸트니크 1호의 무선 신호를.</div>
+      <div class="strans">호기심에 가득 찬 그들은 이듬해 청취소를 세우고, 스푸트니크 1호의 무선 신호를 면밀히 관찰하기 시작했다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">수동 분사구문 ((Being) p.p.)</span> <span class="gmark t">&#9654;</span><span class="g-ex">Filled with curiosity, they ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">Being이 생략된 수동 분사구문, '~로 가득 차서'</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">begin to + 동사원형 / 분리부정사</span> <span class="gmark t">&#9654;</span><span class="g-ex">began to closely monitor</span> <span class="gmark s">&#9733;</span><span class="g-pt">to와 동사원형 사이에 부사(closely)가 삽입된 분리부정사</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">11</span>While listening to the persistent sound from the satellite, they noticed something interesting: its radio frequency repeatedly became higher and lower.</div>
+      <div class="slit"><b>While listening to</b> the persistent sound from the satellite, / they noticed <b>something interesting</b>: / its radio frequency repeatedly became higher and lower.<br>위성에서 오는 지속적인 소리를 듣는 동안, / 그들은 흥미로운 무언가를 알아챘다: / 그것의 무선 주파수가 반복적으로 높아지고 낮아진다는 것을.</div>
+      <div class="strans">위성에서 오는 지속적인 소리를 듣던 중, 그들은 무선 주파수가 반복적으로 높아졌다 낮아졌다 한다는 흥미로운 사실을 알아챘다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">접속사를 남긴 분사구문 (While -ing)</span> <span class="gmark t">&#9654;</span><span class="g-ex">While listening to ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">의미 명확화를 위해 while 유지, 생략된 주어=they</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">-thing + 형용사 후치수식</span> <span class="gmark t">&#9654;</span><span class="g-ex">something interesting</span> <span class="gmark s">&#9733;</span><span class="g-pt">-thing/-one/-body는 형용사가 뒤에서 수식</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">12</span>This was happening because the frequency of a radio signal rises and falls depending on whether the satellite is moving toward or away from the listener.</div>
+      <div class="slit">This was happening / <b>because</b> the frequency of a radio signal rises and falls / <b>depending on whether</b> the satellite is moving toward or away from the listener.<br>이것은 일어나고 있었다 / 무선 신호의 주파수가 오르내리기 때문에 / 위성이 청취자 쪽으로 다가오는지 멀어지는지에 따라.</div>
+      <div class="strans">이는 위성이 청취자 쪽으로 다가오느냐 멀어지느냐에 따라 무선 신호의 주파수가 오르내리기 때문에 일어나는 일이었다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">depending on whether ~ (~인지에 따라)</span> <span class="gmark t">&#9654;</span><span class="g-ex">depending on whether the satellite is moving</span> <span class="gmark s">&#9733;</span><span class="g-pt">whether절(~인지)이 전치사 on의 목적어</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">이유 접속사 because + 절</span> <span class="gmark t">&#9654;</span><span class="g-ex">because the frequency ... rises and falls</span> <span class="gmark s">&#9733;</span><span class="g-pt">because + 주어+동사, because of + 명사와 구별</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">13</span>By keeping track of these changes, Guier and Weiffenbach were able to determine the satellite's precise location.</div>
+      <div class="slit"><b>By keeping track of</b> these changes, / Guier and Weiffenbach <b>were able to</b> determine / the satellite's precise location.<br>이러한 변화를 추적함으로써, / 가이어와 바이펜바흐는 알아낼 수 있었다 / 위성의 정확한 위치를.</div>
+      <div class="strans">이러한 변화를 추적함으로써 가이어와 바이펜바흐는 위성의 정확한 위치를 알아낼 수 있었다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">by + 동명사 (수단)</span> <span class="gmark t">&#9654;</span><span class="g-ex">By keeping track of these changes</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~함으로써', keep track of(~을 추적하다)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">be able to + 동사원형</span> <span class="gmark t">&#9654;</span><span class="g-ex">were able to determine</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~할 수 있었다'(can의 과거)</span></div>
+      </div>
+    </div>
+
+    <div class="subsec">The Insight</div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">14</span>Although Guier and Weiffenbach found this fascinating, tracking satellites was not exactly part of their duties.</div>
+      <div class="slit"><b>Although</b> Guier and Weiffenbach <b>found this fascinating</b>, // <b>tracking satellites was</b> not exactly part of their duties.<br>비록 가이어와 바이펜바흐가 이것을 매력적이라고 여겼지만, // 위성을 추적하는 것은 정확히 그들의 업무는 아니었다.</div>
+      <div class="strans">가이어와 바이펜바흐는 이를 흥미롭게 여겼지만, 위성 추적이 그들의 업무는 아니었다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">양보 접속사 although + 5형식(find O C)</span> <span class="gmark t">&#9654;</span><span class="g-ex">Although ... found this fascinating</span> <span class="gmark s">&#9733;</span><span class="g-pt">'비록 ~이지만', find+O+형용사(O를 …라고 여기다)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">동명사 주어 + 단수동사</span> <span class="gmark t">&#9654;</span><span class="g-ex">tracking satellites was ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">동명사 주어는 단수 취급 &rarr; was</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">15</span>Their director, Frank McClure, called them into his office, suspecting that they had been wasting their time.</div>
+      <div class="slit">Their director, Frank McClure, / called them into his office, / <b>suspecting that</b> they <b>had been wasting</b> their time.<br>그들의 책임자인 프랭크 매클루어는, / 그들을 자기 사무실로 불렀다, / 그들이 시간을 낭비해 온 것은 아닌지 의심하면서.</div>
+      <div class="strans">책임자인 프랭크 매클루어는 그들이 시간을 낭비하고 있다고 의심하며 그들을 사무실로 불렀다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">분사구문 (동시동작, -ing)</span> <span class="gmark t">&#9654;</span><span class="g-ex">called them ..., suspecting that ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">주절과 동시 상황, '의심하면서'</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">과거완료진행 (had been -ing)</span> <span class="gmark t">&#9654;</span><span class="g-ex">they had been wasting their time</span> <span class="gmark s">&#9733;</span><span class="g-pt">과거 시점까지 계속되어 온 동작을 강조</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">16</span>He asked them to explain the thing they had been working on.</div>
+      <div class="slit">He <b>asked them to explain</b> / the thing / (that) they <b>had been working on</b>.<br>그는 그들에게 설명해 달라고 요청했다 / 그것을 / 그들이 작업해 오던.</div>
+      <div class="strans">그는 그들에게 그동안 작업해 온 것을 설명하라고 요청했다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">ask + O + to부정사 (5형식)</span> <span class="gmark t">&#9654;</span><span class="g-ex">asked them to explain</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~에게 …하라고 요청하다'</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">목적격 관계대명사 생략</span> <span class="gmark t">&#9654;</span><span class="g-ex">the thing (which/that) they had been working on</span> <span class="gmark s">&#9733;</span><span class="g-pt">working on의 목적어 역할 관계사가 생략됨</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">17</span>As Guier and Weiffenbach explained themselves, an idea flashed through McClure's mind.</div>
+      <div class="slit"><b>As</b> Guier and Weiffenbach <b>explained themselves</b>, / an idea flashed through McClure's mind.<br>가이어와 바이펜바흐가 자신들의 입장을 설명할 때, / 한 가지 생각이 매클루어의 머릿속을 스쳤다.</div>
+      <div class="strans">가이어와 바이펜바흐가 설명하는 동안, 한 가지 생각이 매클루어의 머릿속을 스쳤다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">접속사 as (~할 때 / ~함에 따라)</span> <span class="gmark t">&#9654;</span><span class="g-ex">As ... explained themselves</span> <span class="gmark s">&#9733;</span><span class="g-pt">시간·동시 상황을 나타내는 as</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">재귀대명사 (explain oneself)</span> <span class="gmark t">&#9654;</span><span class="g-ex">explained themselves</span> <span class="gmark s">&#9733;</span><span class="g-pt">주어=목적어일 때 재귀대명사, '자기 입장을 해명하다'</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">18</span>"If we can figure out where the satellite is," McClure said, "then can't we do the opposite and use the satellite to figure out where we are?"</div>
+      <div class="slit">"<b>If</b> we can figure out <b>where the satellite is</b>," McClure said, / "then <b>can't we</b> do the opposite / and use the satellite to figure out where we are?"<br>"만약 우리가 위성이 어디 있는지 알아낼 수 있다면," 매클루어가 말했다, / "그렇다면 반대로 할 수는 없을까 / 그리고 위성을 이용해 우리가 어디 있는지 알아낼 수는 없을까?"</div>
+      <div class="strans">"위성이 어디 있는지 알아낼 수 있다면, 반대로 위성을 이용해 우리가 어디 있는지도 알아낼 수 있지 않을까?"라고 매클루어가 말했다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">조건절 if + 간접의문문</span> <span class="gmark t">&#9654;</span><span class="g-ex">If we can figure out where the satellite is</span> <span class="gmark s">&#9733;</span><span class="g-pt">figure out의 목적어로 간접의문문(where+S+V)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">부정의문문 (can't we ~?)</span> <span class="gmark t">&#9654;</span><span class="g-ex">can't we do the opposite</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~하지 않을까?', 제안·동의를 이끄는 수사적 표현</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">19</span>This turned out to be a revolutionary insight.</div>
+      <div class="slit">This <b>turned out to be</b> a revolutionary insight.<br>이것은 혁명적인 통찰로 밝혀졌다.</div>
+      <div class="strans">이것은 혁명적인 통찰임이 드러났다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">turn out to be (~인 것으로 밝혀지다)</span> <span class="gmark t">&#9654;</span><span class="g-ex">turned out to be a revolutionary insight</span> <span class="gmark s">&#9733;</span><span class="g-pt">prove to be와 유사, 결과가 드러남</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">to부정사 보어</span> <span class="gmark t">&#9654;</span><span class="g-ex">to be a revolutionary insight</span> <span class="gmark s">&#9733;</span><span class="g-pt">turn out 뒤 to부정사가 보어 역할</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">20</span>Not only could radio signals be measured to track a satellite from the ground, but by measuring the distance from the satellite to the receiver, the receiver's precise location could be determined as well.</div>
+      <div class="slit"><b>Not only could</b> radio signals <b>be measured</b> / to track a satellite from the ground, // <b>but</b> by measuring the distance from the satellite to the receiver, / the receiver's precise location could be determined <b>as well</b>.<br>무선 신호가 측정될 수 있었을 뿐만 아니라 / 지상에서 위성을 추적하기 위해, // 위성에서 수신기까지의 거리를 측정함으로써 / 수신기의 정확한 위치도 알아낼 수 있었다.</div>
+      <div class="strans">지상에서 위성을 추적하려고 무선 신호를 측정할 수 있었을 뿐 아니라, 위성과 수신기 사이의 거리를 측정해 수신기의 정확한 위치까지 알아낼 수 있었다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">부정어구 문두 도치 (Not only + 조동사+주어)</span> <span class="gmark t">&#9654;</span><span class="g-ex">Not only could radio signals be measured</span> <span class="gmark s">&#9733;</span><span class="g-pt">Not only이 문두 &rarr; 주어와 (조)동사 도치(could ~ be)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">not only A but (also) B</span> <span class="gmark t">&#9654;</span><span class="g-ex">Not only ... but ... as well</span> <span class="gmark s">&#9733;</span><span class="g-pt">'A뿐만 아니라 B도', as well이 also 역할</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">21</span>This is the fundamental concept behind modern GPS.</div>
+      <div class="slit">This is the fundamental concept / <b>behind</b> modern GPS.<br>이것이 근본적인 개념이다 / 현대 GPS의 이면에 있는.</div>
+      <div class="strans">이것이 현대 GPS의 바탕에 깔린 기본 개념이다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">전치사 behind (~의 이면에/배후에)</span> <span class="gmark t">&#9654;</span><span class="g-ex">the concept behind modern GPS</span> <span class="gmark s">&#9733;</span><span class="g-pt">추상적 '배경·근거'를 나타내는 behind</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">전치사구의 명사 후치수식</span> <span class="gmark t">&#9654;</span><span class="g-ex">concept behind modern GPS</span> <span class="gmark s">&#9733;</span><span class="g-pt">전치사구가 앞 명사 concept를 수식</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">22</span>Satellites are utilized to transmit signals, and any device with a GPS receiver can use these signals to calculate where you are, how high you are, and even how fast you are moving.</div>
+      <div class="slit">Satellites <b>are utilized to transmit</b> signals, // and any device with a GPS receiver can use these signals / <b>to calculate</b> where you are, how high you are, and even how fast you are moving.<br>위성은 신호를 전송하기 위해 이용된다, // 그리고 GPS 수신기를 가진 어떤 기기든 이 신호를 사용할 수 있다 / 당신이 어디 있는지, 얼마나 높이 있는지, 심지어 얼마나 빨리 움직이는지 계산하기 위해.</div>
+      <div class="strans">위성은 신호를 보내는 데 이용되고, GPS 수신기가 달린 어떤 기기든 이 신호로 사용자의 위치, 고도, 이동 속도까지 계산할 수 있다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">수동태 + 목적의 to부정사</span> <span class="gmark t">&#9654;</span><span class="g-ex">are utilized to transmit signals</span> <span class="gmark s">&#9733;</span><span class="g-pt">be utilized(이용되다) + to부정사(~하기 위해)</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">간접의문문 병렬 (calculate의 목적어)</span> <span class="gmark t">&#9654;</span><span class="g-ex">where you are, how high you are, and how fast you are moving</span> <span class="gmark s">&#9733;</span><span class="g-pt">간접의문문 세 개가 대등하게 병렬</span></div>
+      </div>
+    </div>
+
+    <div class="subsec">Conclusion</div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">23</span>McClure was able to come up with this brilliant insight by taking the idea Guier and Weiffenbach had been researching &mdash; finding where a satellite was from a known location &mdash; and turning it on its head.</div>
+      <div class="slit">McClure was able to <b>come up with</b> this brilliant insight / <b>by taking</b> the idea / (that) Guier and Weiffenbach had been researching / &mdash; finding where a satellite was from a known location &mdash; / <b>and turning</b> it <b>on its head</b>.<br>매클루어는 이 뛰어난 통찰을 떠올릴 수 있었다 / 그 아이디어를 가져다가 / 가이어와 바이펜바흐가 연구해 오던 / &mdash; 알려진 위치에서 위성이 어디 있는지 찾아내는 것 &mdash; / 그리고 그것을 거꾸로 뒤집음으로써.</div>
+      <div class="strans">매클루어는 가이어와 바이펜바흐가 연구하던 아이디어, 즉 알려진 위치에서 위성의 위치를 찾는 것을 거꾸로 뒤집어 봄으로써 이 뛰어난 통찰을 떠올릴 수 있었다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">by + 동명사 병렬 (taking ... and turning)</span> <span class="gmark t">&#9654;</span><span class="g-ex">by taking the idea ... and turning it</span> <span class="gmark s">&#9733;</span><span class="g-pt">전치사 by 뒤 동명사 두 개가 병렬</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">turn ~ on its head (완전히 뒤집다)</span> <span class="gmark t">&#9654;</span><span class="g-ex">turning it on its head</span> <span class="gmark s">&#9733;</span><span class="g-pt">대시(&mdash; &mdash;)는 the idea의 내용을 부연하는 동격</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">24</span>Likewise, we can produce extraordinary inventions and ideas by reversing our perspective.</div>
+      <div class="slit"><b>Likewise</b>, we can produce extraordinary inventions and ideas / <b>by reversing</b> our perspective.<br>마찬가지로, 우리는 비범한 발명과 아이디어를 만들어 낼 수 있다 / 우리의 관점을 뒤집음으로써.</div>
+      <div class="strans">마찬가지로 우리도 관점을 뒤집음으로써 비범한 발명과 아이디어를 만들어 낼 수 있다.</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">연결부사 likewise (마찬가지로)</span> <span class="gmark t">&#9654;</span><span class="g-ex">Likewise, we can produce ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">앞 사례와 같은 방식임을 표시</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">by + 동명사 (수단)</span> <span class="gmark t">&#9654;</span><span class="g-ex">by reversing our perspective</span> <span class="gmark s">&#9733;</span><span class="g-pt">'~함으로써', reverse(뒤집다)</span></div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="enbox"><span class="snum">25</span>The real act of discovery, it has been said, consists not in seeking new lands, but in seeing things with new eyes!</div>
+      <div class="slit">The real act of discovery, / it has been said, / <b>consists not in</b> seeking new lands, / <b>but in</b> seeing things with new eyes!<br>진정한 발견의 행위는, / 흔히 말해지듯, / 새로운 땅을 찾는 데 있는 것이 아니라, / 사물을 새로운 눈으로 보는 데 있다!</div>
+      <div class="strans">흔히 말하듯, 진정한 발견은 새로운 땅을 찾는 것이 아니라 사물을 새로운 눈으로 보는 데 있다!</div>
+      <div class="gram">
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">consist in (~에 본질이 있다)</span> <span class="gmark t">&#9654;</span><span class="g-ex">consists not in seeking ... but in seeing</span> <span class="gmark s">&#9733;</span><span class="g-pt">consist in(~에 존재하다), consist of(~로 구성되다)와 구별</span></div>
+        <div class="gline"><span class="gmark d">&#9670;</span><span class="g-item">not A but B (전치사구 병렬)</span> <span class="gmark t">&#9654;</span><span class="g-ex">not in seeking ... but in seeing ...</span> <span class="gmark s">&#9733;</span><span class="g-pt">'A가 아니라 B', in -ing 형태로 대등하게 연결</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="tab" id="t3">
+    <div class="sec-h"><div class="badge">3</div><h2>핵심단어 및 표현</h2><span class="en">Key Words &amp; Expressions</span></div>
+
+    <div class="exp-h">핵심 단어</div>
+
+    <div class="voc"><span class="w">devote</span><span class="pos">v.</span><span class="mean">(시간·노력을) 바치다, 쏟다</span><span class="deriv">devotion (n.), devoted (adj. 헌신적인)</span></div>
+    <div class="voc"><span class="w">resolve</span><span class="pos">v.</span><span class="mean">해결하다, 결심하다</span><span class="deriv">resolution (n. 해결·결의)</span></div>
+    <div class="voc"><span class="w">complicated</span><span class="pos">adj.</span><span class="mean">복잡한</span><span class="deriv">complicate (v.), complication (n.)</span></div>
+    <div class="voc"><span class="w">construct</span><span class="pos">v.</span><span class="mean">건설하다, 세우다</span><span class="deriv">construction (n.), constructive (adj.)</span></div>
+    <div class="voc"><span class="w">navigate</span><span class="pos">v.</span><span class="mean">길을 찾다, 항해하다</span><span class="deriv">navigation (n.), navigator (n.)</span></div>
+    <div class="voc"><span class="w">invention</span><span class="pos">n.</span><span class="mean">발명(품)</span><span class="deriv">invent (v.), inventor (n.)</span></div>
+    <div class="voc"><span class="w">receiver</span><span class="pos">n.</span><span class="mean">수신기</span><span class="deriv">receive (v.), reception (n.)</span></div>
+    <div class="voc"><span class="w">exact</span><span class="pos">adj.</span><span class="mean">정확한</span><span class="deriv">exactly (adv. 정확히)</span></div>
+    <div class="voc"><span class="w">launch</span><span class="pos">v. / n.</span><span class="mean">발사하다, 시작하다 / 개시</span><span class="deriv">&mdash;</span></div>
+    <div class="voc"><span class="w">satellite</span><span class="pos">n.</span><span class="mean">(인공)위성</span><span class="deriv">&mdash;</span></div>
+    <div class="voc"><span class="w">orbit</span><span class="pos">n. / v.</span><span class="mean">궤도 / 궤도를 돌다</span><span class="deriv">orbital (adj. 궤도의)</span></div>
+    <div class="voc"><span class="w">achievement</span><span class="pos">n.</span><span class="mean">성취, 업적</span><span class="deriv">achieve (v. 성취하다)</span></div>
+    <div class="voc"><span class="w">curiosity</span><span class="pos">n.</span><span class="mean">호기심</span><span class="deriv">curious (adj. 호기심 많은)</span></div>
+    <div class="voc"><span class="w">persistent</span><span class="pos">adj.</span><span class="mean">지속적인, 끈질긴</span><span class="deriv">persist (v.), persistence (n.)</span></div>
+    <div class="voc"><span class="w">frequency</span><span class="pos">n.</span><span class="mean">주파수, 빈도</span><span class="deriv">frequent (adj.), frequently (adv.)</span></div>
+    <div class="voc"><span class="w">precise</span><span class="pos">adj.</span><span class="mean">정확한, 정밀한</span><span class="deriv">precisely (adv.), precision (n.)</span></div>
+    <div class="voc"><span class="w">determine</span><span class="pos">v.</span><span class="mean">알아내다, 결정하다</span><span class="deriv">determination (n. 결정·결단)</span></div>
+    <div class="voc"><span class="w">fascinating</span><span class="pos">adj.</span><span class="mean">매력적인, 대단히 흥미로운</span><span class="deriv">fascinate (v.), fascination (n.)</span></div>
+    <div class="voc"><span class="w">duty</span><span class="pos">n.</span><span class="mean">의무, 직무</span><span class="deriv">dutiful (adj. 충실한)</span></div>
+    <div class="voc"><span class="w">suspect</span><span class="pos">v.</span><span class="mean">의심하다, ~라고 생각하다</span><span class="deriv">suspicion (n.), suspicious (adj.)</span></div>
+    <div class="voc"><span class="w">revolutionary</span><span class="pos">adj.</span><span class="mean">혁명적인, 획기적인</span><span class="deriv">revolution (n.), revolutionize (v.)</span></div>
+    <div class="voc"><span class="w">insight</span><span class="pos">n.</span><span class="mean">통찰(력)</span><span class="deriv">insightful (adj. 통찰력 있는)</span></div>
+    <div class="voc"><span class="w">fundamental</span><span class="pos">adj.</span><span class="mean">근본적인, 기본적인</span><span class="deriv">fundamentally (adv.)</span></div>
+    <div class="voc"><span class="w">transmit</span><span class="pos">v.</span><span class="mean">전송하다, 전달하다</span><span class="deriv">transmission (n. 전송)</span></div>
+    <div class="voc"><span class="w">utilize</span><span class="pos">v.</span><span class="mean">활용하다, 이용하다</span><span class="deriv">utilization (n.), utility (n. 유용성)</span></div>
+    <div class="voc"><span class="w">calculate</span><span class="pos">v.</span><span class="mean">계산하다, 산출하다</span><span class="deriv">calculation (n. 계산)</span></div>
+    <div class="voc"><span class="w">extraordinary</span><span class="pos">adj.</span><span class="mean">비범한, 놀라운</span><span class="deriv">extraordinarily (adv.)</span></div>
+    <div class="voc"><span class="w">reverse</span><span class="pos">v. / adj.</span><span class="mean">뒤집다, 거꾸로 하다 / 반대의</span><span class="deriv">reversal (n.), reversible (adj.)</span></div>
+    <div class="voc"><span class="w">perspective</span><span class="pos">n.</span><span class="mean">관점, 시각</span><span class="deriv">&mdash;</span></div>
+
+    <div class="exp-h">핵심 표현</div>
+
+    <div class="phrase"><span class="en">figure out</span> &nbsp;&mdash;&nbsp; 알아내다, 이해하다</div>
+    <div class="phrase"><span class="en">have difficulty (in) -ing</span> &nbsp;&mdash;&nbsp; ~하는 데 어려움을 겪다</div>
+    <div class="phrase"><span class="en">devote A to -ing</span> &nbsp;&mdash;&nbsp; A를 ~하는 데 바치다·쏟다</div>
+    <div class="phrase"><span class="en">a great deal of</span> &nbsp;&mdash;&nbsp; 많은 (양의) (+ 불가산명사)</div>
+    <div class="phrase"><span class="en">at one's fingertips</span> &nbsp;&mdash;&nbsp; 손끝에, 언제든 이용할 수 있는</div>
+    <div class="phrase"><span class="en">as long as</span> &nbsp;&mdash;&nbsp; ~하는 한 (조건)</div>
+    <div class="phrase"><span class="en">worry about</span> &nbsp;&mdash;&nbsp; ~을 걱정하다</div>
+    <div class="phrase"><span class="en">no matter where</span> &nbsp;&mdash;&nbsp; 어디에 ~하더라도 (= wherever)</div>
+    <div class="phrase"><span class="en">be amazed by</span> &nbsp;&mdash;&nbsp; ~에 놀라다</div>
+    <div class="phrase"><span class="en">keep track of</span> &nbsp;&mdash;&nbsp; ~을 추적하다, 파악하다</div>
+    <div class="phrase"><span class="en">be able to</span> &nbsp;&mdash;&nbsp; ~할 수 있다</div>
+    <div class="phrase"><span class="en">depending on (whether) ~</span> &nbsp;&mdash;&nbsp; ~(인지)에 따라</div>
+    <div class="phrase"><span class="en">turn out to be ~</span> &nbsp;&mdash;&nbsp; ~인 것으로 밝혀지다</div>
+    <div class="phrase"><span class="en">not only A but (also) B</span> &nbsp;&mdash;&nbsp; A뿐만 아니라 B도</div>
+    <div class="phrase"><span class="en">come up with</span> &nbsp;&mdash;&nbsp; (생각·해결책을) 떠올리다, 내놓다</div>
+    <div class="phrase"><span class="en">turn ~ on its head</span> &nbsp;&mdash;&nbsp; ~을 완전히 뒤집다</div>
+    <div class="phrase"><span class="en">consist in ~</span> &nbsp;&mdash;&nbsp; ~에 (본질·핵심이) 있다</div>
+    <div class="phrase"><span class="en">not A but B</span> &nbsp;&mdash;&nbsp; A가 아니라 B</div>
+  </section>
+
+  <section class="tab" id="t4">
+    <div class="sec-h"><div class="badge">4</div><h2>전문해석</h2><span class="en">Full Translation</span></div>
+
+    <div class="trans-box">
+      <div class="subsec">우리 손끝의 GPS</div>
+      <p>수천 년 동안 인간은 자신이 어디에 있는지 알아내려 애쓰며 어려움을 겪었다. 그래서 그들은 이 문제를 해결하는 데 많은 시간과 노력을 쏟았다. 그들은 복잡한 지도를 그리고, 올바른 길을 유지하기 위해 거대한 랜드마크를 세웠으며, 심지어 별을 올려다보며 길을 찾는 법까지 배웠다. 오늘날에는 세계 최고의 발명품 중 하나를 손끝에 두고 있기 때문에, 자신이 어디에 있고 어느 길로 가야 하는지 알아내기가 훨씬 쉬워졌다. GPS(위성 위치 확인 시스템) 수신기만 있으면, 길을 잘못 들 걱정을 전혀 할 필요가 없다. 당신의 GPS 수신기는 당신이 지구상 어디에 있든 정확한 위치를 알려 주고, 당신이 가야 할 어떤 곳으로든 길을 안내해 줄 수 있다! 그런데 이 놀라운 기술은 어떻게 발명되었을까?</p>
+
+      <div class="subsec">스푸트니크와 두 연구원</div>
+      <p>그 이야기는 1957년, 소련이 세계 최초의 인공위성인 스푸트니크 1호를 궤도에 쏘아 올렸다고 발표하여 세계를 놀라게 했을 때 시작된다. 특히 존스 홉킨스 대학교 응용물리학 연구소의 두 연구원, 윌리엄 가이어와 조지 바이펜바흐는 이 성취에 깊이 놀랐다. 호기심에 가득 찬 그들은 이듬해 청취소를 세우고, 스푸트니크 1호의 무선 신호를 면밀히 관찰하기 시작했다. 위성에서 오는 지속적인 소리를 듣던 중, 그들은 무선 주파수가 반복적으로 높아졌다 낮아졌다 한다는 흥미로운 사실을 알아챘다. 이는 위성이 청취자 쪽으로 다가오느냐 멀어지느냐에 따라 무선 신호의 주파수가 오르내리기 때문에 일어나는 일이었다. 이러한 변화를 추적함으로써, 가이어와 바이펜바흐는 위성의 정확한 위치를 알아낼 수 있었다.</p>
+
+      <div class="subsec">발상을 뒤집은 매클루어</div>
+      <p>가이어와 바이펜바흐는 이를 매우 흥미롭게 여겼지만, 위성을 추적하는 일이 정확히 그들의 업무는 아니었다. 그들의 책임자였던 프랭크 매클루어는 그들이 시간을 낭비하고 있다고 의심하며 그들을 사무실로 불렀다. 그는 그들에게 그동안 작업해 온 것을 설명해 보라고 했다. 가이어와 바이펜바흐가 설명하는 동안, 한 가지 생각이 매클루어의 머릿속을 스쳐 지나갔다. "위성이 어디 있는지 알아낼 수 있다면," 매클루어가 말했다, "반대로 위성을 이용해 우리가 어디 있는지도 알아낼 수 있지 않을까?" 이것은 혁명적인 통찰임이 드러났다. 지상에서 위성을 추적하기 위해 무선 신호를 측정할 수 있었을 뿐만 아니라, 위성에서 수신기까지의 거리를 측정함으로써 수신기의 정확한 위치까지도 알아낼 수 있었다. 이것이 바로 현대 GPS의 바탕에 깔린 기본 개념이다. 위성은 신호를 전송하는 데 이용되고, GPS 수신기가 달린 어떤 기기든 이 신호를 사용해 사용자가 어디에 있는지, 얼마나 높이 있는지, 심지어 얼마나 빨리 움직이는지까지 계산할 수 있다.</p>
+
+      <div class="subsec">새로운 눈으로 보기</div>
+      <p>매클루어는 가이어와 바이펜바흐가 연구해 오던 아이디어, 즉 '알려진 위치에서 위성이 어디 있는지 찾아내는 것'을 가져다가 거꾸로 뒤집음으로써 이 뛰어난 통찰을 떠올릴 수 있었다. 마찬가지로 우리도 관점을 뒤집음으로써 비범한 발명과 아이디어를 만들어 낼 수 있다. 흔히 말하듯, 진정한 발견의 행위는 새로운 땅을 찾는 데 있는 것이 아니라, 사물을 새로운 눈으로 보는 데 있다!</p>
+    </div>
+  </section>
+
+  <section class="tab" id="t5">
+    <div class="sec-h"><div class="badge">5</div><h2>주제와 요지</h2><span class="en">Topic &amp; Main Idea</span></div>
+
+    <div class="tcard">
+      <div class="lab">TOPIC &middot; 주제</div>
+      <div class="big">관점의 전환(역발상)이 GPS라는 위대한 발명을 이끌어 낸 과정</div>
+      <div class="body">'위성의 위치를 찾는' 문제를 '위성으로 내 위치를 찾는' 문제로 뒤집은 발상이 현대 GPS의 토대가 되었다는 이야기.</div>
+    </div>
+
+    <div class="tcard">
+      <div class="lab">MAIN IDEA &middot; 요지</div>
+      <div class="body">스푸트니크 위성 신호를 추적하던 연구를 거꾸로 뒤집어, 위성으로 수신기의 위치를 알아내는 GPS의 핵심 개념이 탄생했다. 이처럼 진정한 발견과 혁신은 새로운 것을 찾는 데 있는 것이 아니라, 익숙한 것을 새로운 관점으로 바라보는 데서 나온다.</div>
+    </div>
+
+    <div class="tcard">
+      <div class="lab">STRUCTURE &middot; 구조 흐름</div>
+      <div class="flow">
+        <div class="fstep"><div class="ph">도입 &middot; 문제와 화두</div><div class="tx">인류는 오랫동안 위치 파악에 어려움을 겪었으나, 이제 GPS로 쉽게 해결 &rarr; "이 기술은 어떻게 발명되었을까?"라는 질문 제기.</div></div>
+        <div class="fstep"><div class="ph">전개 &middot; 발견</div><div class="tx">1957년 스푸트니크 1호 발사 &rarr; 가이어와 바이펜바흐가 신호 주파수의 변화를 추적해 위성의 위치를 알아냄.</div></div>
+        <div class="fstep"><div class="ph">전환 &middot; 역발상</div><div class="tx">매클루어가 발상을 뒤집음: "위성으로 위성을 찾을 수 있다면, 반대로 위성으로 우리의 위치도 찾을 수 있지 않을까?" &rarr; 현대 GPS의 기본 개념.</div></div>
+        <div class="fstep"><div class="ph">결론 &middot; 일반화</div><div class="tx">관점을 뒤집으면 비범한 발명이 가능하다 &rarr; 진정한 발견은 새 땅을 찾는 것이 아니라 새로운 눈으로 보는 데 있다.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="t6">
+    <div class="sec-h"><div class="badge">6</div><h2>변형문제</h2><span class="en">Practice &middot; tap to answer</span></div>
+
+    <!-- Q1 주제 추론 -->
+    <div class="quiz" id="q1">
+      <div class="qhead"><span class="qno">1</span><span class="qtype">주제 추론</span></div>
+      <div class="qstem">다음 글의 주제로 가장 적절한 것은?</div>
+      <button class="opt" onclick="pick(this)">&#9312; 인공위성 스푸트니크 1호의 기술적 작동 원리</button>
+      <button class="opt" onclick="pick(this)">&#9313; 별을 이용한 고대 항해술의 발전 과정</button>
+      <button class="opt" data-correct="1" onclick="pick(this)">&#9314; 관점의 전환(역발상)이 GPS 같은 위대한 발명을 이끌어 낸다는 것</button>
+      <button class="opt" onclick="pick(this)">&#9315; 냉전 시기 미국과 소련 사이의 우주 개발 경쟁</button>
+      <button class="opt" onclick="pick(this)">&#9316; GPS 수신기를 일상에서 활용하는 다양한 방법</button>
+      <div class="explain" id="q1-ex">정답 &#9314; &mdash; 글은 '위성을 찾는' 문제를 '위성으로 나를 찾는' 문제로 뒤집은 매클루어의 발상을 소개하고, 결론에서 관점을 바꾸면 비범한 발명이 가능하다고 일반화한다. 스푸트니크 원리나 우주 경쟁은 세부 소재일 뿐 주제가 아니다.</div>
+      <div class="qbtns"><button class="reset" onclick="resetQuiz('q1')">&#8634; 다시풀기</button></div>
+    </div>
+
+    <!-- Q2 빈칸 추론 -->
+    <div class="quiz" id="q2">
+      <div class="qhead"><span class="qno">2</span><span class="qtype">빈칸 추론</span></div>
+      <div class="qstem">다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+      <div class="qpassage">McClure reversed the original idea and used the satellite to locate the receiver. Likewise, we can produce extraordinary inventions and ideas by __________.</div>
+      <button class="opt" onclick="pick(this)">&#9312; <span class="en">following strict rules</span></button>
+      <button class="opt" data-correct="1" onclick="pick(this)">&#9313; <span class="en">reversing our perspective</span></button>
+      <button class="opt" onclick="pick(this)">&#9314; <span class="en">avoiding all mistakes</span></button>
+      <button class="opt" onclick="pick(this)">&#9315; <span class="en">ignoring others' ideas</span></button>
+      <button class="opt" onclick="pick(this)">&#9316; <span class="en">memorizing past data</span></button>
+      <div class="explain" id="q2-ex">정답 &#9313; &mdash; 매클루어가 기존 발상을 '거꾸로 뒤집어' 통찰을 얻었다는 흐름과 일치하는 것은 reversing our perspective(관점을 뒤집기). 글 전체가 강조하는 역발상의 핵심 표현이다.</div>
+      <div class="qbtns"><button class="reset" onclick="resetQuiz('q2')">&#8634; 다시풀기</button></div>
+    </div>
+
+    <!-- Q3 어법 오류 -->
+    <div class="quiz" id="q3">
+      <div class="qhead"><span class="qno">3</span><span class="qtype">어법 오류</span></div>
+      <div class="qstem">밑줄 친 부분 중 어법상 틀린 것은?</div>
+      <div class="qpassage">Satellites &#9312;<u>are utilized</u> to transmit signals, and any device with a GPS receiver can use these signals &#9313;<u>to calculate</u> where you are, how high you are, and even how fast you &#9314;<u>are moving</u>. Not only &#9315;<u>radio signals could be</u> measured to track a satellite from the ground, but the receiver's precise location could &#9316;<u>be determined</u> as well.</div>
+      <button class="opt" onclick="pick(this)">&#9312; <span class="en">are utilized</span></button>
+      <button class="opt" onclick="pick(this)">&#9313; <span class="en">to calculate</span></button>
+      <button class="opt" onclick="pick(this)">&#9314; <span class="en">are moving</span></button>
+      <button class="opt" data-correct="1" onclick="pick(this)">&#9315; <span class="en">radio signals could be</span></button>
+      <button class="opt" onclick="pick(this)">&#9316; <span class="en">be determined</span></button>
+      <div class="explain" id="q3-ex">정답 &#9315; &mdash; 부정어구 Not only가 문장 맨 앞에 오면 주어와 (조)동사가 도치되어야 한다. 따라서 'radio signals could be'가 아니라 'could radio signals be (measured)'가 되어야 한다. 나머지는 모두 적절(수동태 are utilized / 목적의 to calculate / 진행형 are moving / could be determined).</div>
+      <div class="qbtns"><button class="reset" onclick="resetQuiz('q3')">&#8634; 다시풀기</button></div>
+    </div>
+
+    <!-- Q4 내용 불일치 -->
+    <div class="quiz" id="q4">
+      <div class="qhead"><span class="qno">4</span><span class="qtype">내용 불일치</span></div>
+      <div class="qstem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <button class="opt" onclick="pick(this)">&#9312; 인류는 오랫동안 자신의 위치를 파악하는 데 어려움을 겪었다.</button>
+      <button class="opt" onclick="pick(this)">&#9313; 스푸트니크 1호는 세계 최초의 인공위성으로 1957년에 발사되었다.</button>
+      <button class="opt" onclick="pick(this)">&#9314; 가이어와 바이펜바흐는 위성 신호의 주파수가 오르내리는 것을 관찰했다.</button>
+      <button class="opt" data-correct="1" onclick="pick(this)">&#9315; 매클루어는 위성 추적이 정식 업무라며 두 연구원을 칭찬하려고 불렀다.</button>
+      <button class="opt" onclick="pick(this)">&#9316; GPS의 기본 개념은 위성과 수신기 사이의 거리를 측정해 위치를 알아내는 것이다.</button>
+      <div class="explain" id="q4-ex">정답 &#9315; &mdash; 매클루어는 두 사람이 시간을 낭비하고 있다고 '의심하며(suspecting)' 사무실로 불렀다. 칭찬하려고 부른 것이 아니므로 본문과 불일치. 나머지 &#9312;&#9313;&#9314;&#9316;은 모두 본문과 일치한다.</div>
+      <div class="qbtns"><button class="reset" onclick="resetQuiz('q4')">&#8634; 다시풀기</button></div>
+    </div>
+
+    <!-- Q5 글의 순서 -->
+    <div class="quiz" id="q5">
+      <div class="qhead"><span class="qno">5</span><span class="qtype">글의 순서</span></div>
+      <div class="qstem">주어진 글 다음에 이어질 순서로 가장 적절한 것은?</div>
+      <div class="qpassage" style="border-left:4px solid #2E75B6;">Filled with curiosity, Guier and Weiffenbach built a listening station and began to closely monitor Sputnik 1's radio signal.</div>
+      <div class="qpassage"><b>(A)</b> This was happening because the frequency of a radio signal rises and falls depending on whether the satellite is moving toward or away from the listener.</div>
+      <div class="qpassage"><b>(B)</b> While listening to the persistent sound from the satellite, they noticed something interesting: its radio frequency repeatedly became higher and lower.</div>
+      <div class="qpassage"><b>(C)</b> By keeping track of these changes, Guier and Weiffenbach were able to determine the satellite's precise location.</div>
+      <button class="opt" onclick="pick(this)">&#9312; (A) - (B) - (C)</button>
+      <button class="opt" onclick="pick(this)">&#9313; (A) - (C) - (B)</button>
+      <button class="opt" data-correct="1" onclick="pick(this)">&#9314; (B) - (A) - (C)</button>
+      <button class="opt" onclick="pick(this)">&#9315; (B) - (C) - (A)</button>
+      <button class="opt" onclick="pick(this)">&#9316; (C) - (A) - (B)</button>
+      <div class="explain" id="q5-ex">정답 &#9314; &mdash; 신호를 관찰하기 시작함(주어진 글) &rarr; (B) 주파수가 오르내리는 현상을 발견 &rarr; (A) 그 현상이 일어나는 이유(다가오고 멀어짐) 설명 &rarr; (C) 그 변화를 추적해 위성 위치를 알아냄. 따라서 (B)-(A)-(C).</div>
+      <div class="qbtns"><button class="reset" onclick="resetQuiz('q5')">&#8634; 다시풀기</button></div>
+    </div>
+
+    <div class="exp-h">서술형</div>
+
+    <!-- 서술형 1 -->
+    <div class="essay">
+      <div class="qhead"><span class="qno">서술형 1</span><span class="qtype">빈칸 요약</span></div>
+      <div class="qstem">다음은 글의 핵심 개념을 요약한 것이다. 빈칸 (1), (2)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+      <div class="qpassage">The key idea behind GPS is to reverse the original problem: rather than using a known position to locate a &nbsp;(1)__________, we use the satellite to determine the &nbsp;(2)__________&nbsp; of a receiver.</div>
+      <div class="cond">조건: 본문에 나온 단어를 그대로 사용하여 각 빈칸에 한 단어씩 쓸 것.</div>
+      <textarea placeholder="(1) =            (2) =            처럼 답을 적어 보세요."></textarea>
+      <button class="ansbtn" onclick="toggleAns('e1')">모범답안 보기</button>
+      <div class="model" id="e1">
+        <span class="lab">모범답안</span>
+        (1) <span class="en">satellite</span> &nbsp;/&nbsp; (2) <span class="en">location</span><br>
+        &rarr; 기존에는 알려진 위치로 '위성(satellite)'을 찾았지만, 발상을 뒤집어 위성으로 수신기의 '위치(location)'를 알아내는 것이 GPS의 핵심 개념이다.
+      </div>
+    </div>
+
+    <!-- 서술형 2 -->
+    <div class="essay">
+      <div class="qhead"><span class="qno">서술형 2</span><span class="qtype">영어 서술</span></div>
+      <div class="qstem">글쓴이는 '진정한 발견(the real act of discovery)'이 무엇에 있다고 보는가? 본문을 근거로 완전한 영어 문장으로 쓰시오.</div>
+      <div class="cond">조건: 본문 내용을 근거로, 20단어 내외의 완전한 영어 한 문장으로 작성할 것.</div>
+      <textarea placeholder="Write your answer in one complete English sentence."></textarea>
+      <button class="ansbtn" onclick="toggleAns('e2')">모범답안 보기</button>
+      <div class="model" id="e2">
+        <span class="lab">모범답안</span>
+        <span class="en">The real act of discovery consists not in seeking new lands, but in seeing things with new eyes.</span><br>
+        &rarr; 진정한 발견은 '새로운 대상을 찾는 것'이 아니라 '익숙한 것을 새로운 관점으로 보는 것'에 있다는 의미이다.
+      </div>
+    </div>
+
+  </section>
+
+  </main>
+
+<script>
+function showTab(id, btn){
+  var tabs = document.getElementsByClassName('tab');
+  for(var i=0;i<tabs.length;i++){ tabs[i].className = tabs[i].className.replace(' show',''); }
+  var t = document.getElementById(id);
+  if(t){ t.className += ' show'; }
+  var btns = document.querySelectorAll('.sb-nav button');
+  for(var j=0;j<btns.length;j++){ btns[j].className = btns[j].className.replace('active','').replace(/\s+$/,''); }
+  if(btn){ btn.className += ' active'; }
+  window.scrollTo(0,0);
+}
+
+function pick(el){
+  var quiz = el.parentNode;
+  var opts = quiz.getElementsByClassName('opt');
+  for(var i=0;i<opts.length;i++){
+    opts[i].className += ' locked';
+    opts[i].setAttribute('onclick','');
+  }
+  if(el.getAttribute('data-correct') === '1'){
+    el.className += ' correct';
+  } else {
+    el.className += ' wrong';
+    for(var k=0;k<opts.length;k++){
+      if(opts[k].getAttribute('data-correct') === '1'){ opts[k].className += ' correct'; }
+    }
+  }
+  var ex = document.getElementById(quiz.id + '-ex');
+  if(ex){ ex.className += ' show'; }
+}
+
+function resetQuiz(qid){
+  var quiz = document.getElementById(qid);
+  var opts = quiz.getElementsByClassName('opt');
+  for(var i=0;i<opts.length;i++){
+    opts[i].className = 'opt';
+    opts[i].setAttribute('onclick','pick(this)');
+  }
+  var ex = document.getElementById(qid + '-ex');
+  if(ex){ ex.className = 'explain'; }
+}
+
+function toggleAns(id){
+  var m = document.getElementById(id);
+  if(!m){ return; }
+  if(m.className.indexOf('show') > -1){ m.className = 'model'; }
+  else { m.className = 'model show'; }
+}
+</script>
+</body>
+</html>
+
